@@ -326,6 +326,8 @@ typedef struct {
 	uint32_t gappiv;
 	uint32_t gappoh;
 	uint32_t gappov;
+	uint32_t monocle_gappoh;
+	uint32_t monocle_gappov;
 	uint32_t borderpx;
 	float scratchpad_width_ratio;
 	float scratchpad_height_ratio;
@@ -1792,6 +1794,10 @@ bool parse_option(Config *config, char *key, char *value) {
 		config->gappoh = atoi(value);
 	} else if (strcmp(key, "gappov") == 0) {
 		config->gappov = atoi(value);
+	} else if (strcmp(key, "monocle_gappoh") == 0) {
+		config->monocle_gappoh = atoi(value);
+	} else if (strcmp(key, "monocle_gappov") == 0) {
+		config->monocle_gappov = atoi(value);
 	} else if (strcmp(key, "scratchpad_width_ratio") == 0) {
 		config->scratchpad_width_ratio = atof(value);
 	} else if (strcmp(key, "scratchpad_height_ratio") == 0) {
@@ -3383,6 +3389,8 @@ void override_config(void) {
 	config.gappiv = CLAMP_INT(config.gappiv, 0, 1000);
 	config.gappoh = CLAMP_INT(config.gappoh, 0, 1000);
 	config.gappov = CLAMP_INT(config.gappov, 0, 1000);
+	config.monocle_gappoh = CLAMP_INT(config.monocle_gappoh, 0, 1000);
+	config.monocle_gappov = CLAMP_INT(config.monocle_gappov, 0, 1000);
 	config.scratchpad_width_ratio =
 		CLAMP_FLOAT(config.scratchpad_width_ratio, 0.1f, 1.0f);
 	config.scratchpad_height_ratio =
@@ -3465,6 +3473,8 @@ void set_value_default() {
 	config.gappiv = 5;
 	config.gappoh = 10;
 	config.gappov = 10;
+	config.monocle_gappoh = 10;
+	config.monocle_gappov = 10;
 	config.scratchpad_width_ratio = 0.8f;
 	config.scratchpad_height_ratio = 0.9f;
 
