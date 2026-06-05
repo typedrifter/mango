@@ -87,6 +87,25 @@ default_nmaster=1
 
 ---
 
+## Monocle Layout
+
+The Monocle layout stacks all windows on top of each other, filling the entire monitor. Only the focused window is visible at a time.
+
+### Configuration
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `monocle_gappoh` | `10` | Horizontal outer gap between windows and screen edges. |
+| `monocle_gappov` | `10` | Vertical outer gap between windows and screen edges. |
+
+```ini
+# Example monocle configuration
+monocle_gappoh=10
+monocle_gappov=10
+```
+
+---
+
 ## Dwindle Layout
 
 The Dwindle layout arranges windows as a binary tree of recursive splits. Each new window splits the focused window's container, producing a spiral-like tiling.

@@ -14,6 +14,8 @@ Control the sizing of window borders and gaps.
 | `gappiv` | `5` | Vertical inner gap. |
 | `gappoh` | `10` | Horizontal outer gap (between windows and screen edges). |
 | `gappov` | `10` | Vertical outer gap. |
+| `monocle_gappoh` | `10` | Horizontal outer gap for the monocle layout. |
+| `monocle_gappov` | `10` | Vertical outer gap for the monocle layout. |
 
 ## Colors
 
