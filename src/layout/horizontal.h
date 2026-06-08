@@ -566,8 +566,32 @@ monocle(Monitor *m) {
 		geom.height = m->w.height - 2 * cur_gappov;
 		client_tile_resize(c, geom, 0);
 	}
-	if ((c = focustop(m)))
-		wlr_scene_node_raise_to_top(&c->scene->node);
+	Client *focused = focustop(m);
+	if (config.animations) {
+		wl_list_for_each(c, &clients, link) {
+			if (!VISIBLEON(c, m) || !ISFAKETILED(c))
+				continue;
+			if (c == focused) {
+				client_set_focused_opacity_animation(c);
+				c->opacity_animation.target_opacity =
+					config.monocle_focused_opacity;
+			} else {
+				client_set_unfocused_opacity_animation(c);
+				c->opacity_animation.target_opacity =
+					config.monocle_unfocused_opacity;
+			}
+		}
+	} else {
+		wl_list_for_each(c, &clients, link) {
+			if (!VISIBLEON(c, m) || !ISFAKETILED(c))
+				continue;
+			client_set_opacity(c, c == focused
+								   ? config.monocle_focused_opacity
+								   : config.monocle_unfocused_opacity);
+		}
+	}
+	if (focused)
+		wlr_scene_node_raise_to_top(&focused->scene->node);
 }
 
 // 网格布局窗口大小和位置计算
