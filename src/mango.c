@@ -119,6 +119,9 @@
 #define ISFAKETILED(A)                                                         \
 	(A && !(A)->isfloating && !(A)->isminimized && !(A)->iskilling &&          \
 	 !(A)->isunglobal)
+#define ISMONOCLETILED(C)                                                      \
+	(ISFAKETILED(C) && (C)->mon && (C)->mon->pertag &&                         \
+	 (C)->mon->pertag->ltidxs[(C)->mon->pertag->curtag]->id == MONOCLE)
 #define VISIBLEON(C, M)                                                        \
 	((C) && (M) && (C)->mon == (M) &&                                          \
 	 (((C)->tags & (M)->tagset[(M)->seltags] || (C)->isglobal ||               \
@@ -3827,6 +3830,34 @@ void focusclient(Client *c, int32_t lift) {
 		}
 
 		client_set_focused_opacity_animation(c);
+
+		// Handle monocle focus opacity directly (avoids full arrange)
+
+		if (c && selmon && is_monocle_layout(selmon) &&
+			!c->isfloating && !c->iskilling) {
+			Client *oc;
+			wl_list_for_each(oc, &clients, link) {
+				if (oc->iskilling)
+					continue;
+				if (VISIBLEON(oc, selmon) && ISFAKETILED(oc)) {
+					if (config.animations) {
+						if (oc == c) {
+							client_set_focused_opacity_animation(oc);
+							oc->opacity_animation.target_opacity =
+								config.monocle_focused_opacity;
+						} else {
+							client_set_unfocused_opacity_animation(oc);
+							oc->opacity_animation.target_opacity =
+								config.monocle_unfocused_opacity;
+						}
+					} else {
+						client_set_opacity(oc, oc == c
+							? config.monocle_focused_opacity
+							: config.monocle_unfocused_opacity);
+					}
+				}
+			}
+		}
 
 		// decide whether need to re-arrange
 
