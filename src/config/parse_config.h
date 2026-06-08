@@ -231,6 +231,8 @@ typedef struct {
 	uint32_t swipe_min_threshold;
 	float focused_opacity;
 	float unfocused_opacity;
+	float monocle_focused_opacity;
+	float monocle_unfocused_opacity;
 	float *scroller_proportion_preset;
 	int32_t scroller_proportion_preset_count;
 
@@ -1523,6 +1525,10 @@ bool parse_option(Config *config, char *key, char *value) {
 		config->focused_opacity = atof(value);
 	} else if (strcmp(key, "unfocused_opacity") == 0) {
 		config->unfocused_opacity = atof(value);
+	} else if (strcmp(key, "monocle_focused_opacity") == 0) {
+		config->monocle_focused_opacity = atof(value);
+	} else if (strcmp(key, "monocle_unfocused_opacity") == 0) {
+		config->monocle_unfocused_opacity = atof(value);
 	} else if (strcmp(key, "xkb_rules_rules") == 0) {
 		strncpy(config->xkb_rules_rules, value,
 				sizeof(config->xkb_rules_rules) - 1);
@@ -3423,6 +3429,10 @@ void override_config(void) {
 	config.focused_opacity = CLAMP_FLOAT(config.focused_opacity, 0.0f, 1.0f);
 	config.unfocused_opacity =
 		CLAMP_FLOAT(config.unfocused_opacity, 0.0f, 1.0f);
+	config.monocle_focused_opacity =
+		CLAMP_FLOAT(config.monocle_focused_opacity, 0.0f, 1.0f);
+	config.monocle_unfocused_opacity =
+		CLAMP_FLOAT(config.monocle_unfocused_opacity, 0.0f, 1.0f);
 }
 
 void set_value_default() {
@@ -3565,6 +3575,8 @@ void set_value_default() {
 	config.shadows_position_y = 0;
 	config.focused_opacity = 1.0f;
 	config.unfocused_opacity = 1.0f;
+	config.monocle_focused_opacity = 1.0f;
+	config.monocle_unfocused_opacity = 0.0f;
 
 	config.shadowscolor[0] = 0.0f;
 	config.shadowscolor[1] = 0.0f;
