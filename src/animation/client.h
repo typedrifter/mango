@@ -1487,10 +1487,27 @@ bool client_apply_focus_opacity(Client *c) {
 		}
 	} else if (c == selmon->sel) {
 		c->opacity_animation.running = false;
-		c->opacity_animation.current_opacity = c->focused_opacity;
+		if (ISMONOCLETILED(c)) {
+			c->opacity_animation.current_opacity =
+				config.monocle_focused_opacity;
+		} else {
+			c->opacity_animation.current_opacity = c->focused_opacity;
+		}
 		memcpy(c->opacity_animation.current_border_color, border_color,
 			   sizeof(c->opacity_animation.current_border_color));
-		client_set_opacity(c, c->focused_opacity);
+		client_set_opacity(c, c->opacity_animation.current_opacity);
+	} else if (ISMONOCLETILED(c)) {
+		c->opacity_animation.running = false;
+		if (c->isfocusing) {
+			c->opacity_animation.current_opacity =
+				config.monocle_focused_opacity;
+		} else {
+			c->opacity_animation.current_opacity =
+				config.monocle_unfocused_opacity;
+		}
+		memcpy(c->opacity_animation.current_border_color, border_color,
+			   sizeof(c->opacity_animation.current_border_color));
+		client_set_opacity(c, c->opacity_animation.current_opacity);
 	} else {
 		c->opacity_animation.running = false;
 		c->opacity_animation.current_opacity = c->unfocused_opacity;
