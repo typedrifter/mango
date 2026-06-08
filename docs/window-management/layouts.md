@@ -89,7 +89,7 @@ default_nmaster=1
 
 ## Monocle Layout
 
-The Monocle layout stacks all windows on top of each other, filling the entire monitor. Only the focused window is visible at a time.
+The Monocle layout stacks all windows on top of each other, filling the entire monitor. Unfocused tiled windows are hidden by default, and the focused window fades in when selected.
 
 ### Configuration
 
@@ -97,11 +97,15 @@ The Monocle layout stacks all windows on top of each other, filling the entire m
 | :--- | :--- | :--- |
 | `monocle_gappoh` | `10` | Horizontal outer gap between windows and screen edges. |
 | `monocle_gappov` | `10` | Vertical outer gap between windows and screen edges. |
+| `monocle_focused_opacity` | `1.0` | Opacity for the focused window in monocle (0.0 - 1.0). |
+| `monocle_unfocused_opacity` | `0.0` | Opacity for unfocused tiled windows in monocle (0.0 - 1.0). Set to `1.0` to disable hiding. |
 
 ```ini
 # Example monocle configuration
 monocle_gappoh=10
 monocle_gappov=10
+monocle_focused_opacity=1.0
+monocle_unfocused_opacity=0.0
 ```
 
 ---
